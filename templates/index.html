@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LinguaPro Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h1>LinguaPro</h1>
+</nav>
+
+<div class="container">
+
+    <div class="controls">
+        <select id="sourceLang">
+            {% for code, lang in languages.items() %}
+                <option value="{{ code }}">{{ lang }}</option>
+            {% endfor %}
+        </select>
+
+        <button id="swapBtn">⇄</button>
+
+        <select id="targetLang">
+            {% for code, lang in languages.items() %}
+                <option value="{{ code }}">{{ lang }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="translator-box">
+        <textarea id="inputText" placeholder="Enter text..."></textarea>
+
+        <textarea id="outputText" placeholder="Translation..." readonly></textarea>
+    </div>
+
+    <div class="actions">
+        <button id="translateBtn">Translate</button>
+        <button id="copyBtn">Copy</button>
+    </div>
+
+    <p id="status"></p>
+
+</div>
+
+<footer>
+    <p>© 2026 LinguaPro | Final Project</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
